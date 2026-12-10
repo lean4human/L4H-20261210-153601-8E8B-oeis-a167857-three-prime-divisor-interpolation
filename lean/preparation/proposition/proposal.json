@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such an $n$ with exactly three distinct prime divisors",
+      "id": "three-distinct-prime-divisors",
+      "lean_fragment": "n.primeFactors.card = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\tau(n)$ be the number of its positive divisors, and list them in increasing order as $d_0<d_1<\\cdots<d_{\\tau(n)-1}$",
+      "id": "complete-increasing-divisor-list",
+      "lean_fragment": "((n.divisors.sort (· ≤ ·)).get\n          ⟨j, by simpa only [Finset.length_sort] using hj⟩ : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a polynomial $f\\in\\mathbb{Z}[X]$",
+      "id": "integer-coefficient-polynomial",
+      "lean_fragment": "∃ f : Polynomial ℤ, ∀ (j : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f(j)=d_j$ for every integer $j$ with $0\\le j<\\tau(n)$",
+      "id": "all-zero-based-evaluations",
+      "lean_fragment": "∀ (j : ℕ) (hj : j < n.divisors.card),\n      f.eval (j : ℤ) =\n        ((n.divisors.sort (· ≤ ·)).get\n          ⟨j, by simpa only [Finset.length_sort] using hj⟩ : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e014a1c07b18fcdefadfb768392738f0d976a46f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the full affirmative existence proposition with the actual increasing divisor list and every zero-based index. The prepared solution cites the pinned complete theorem.",
+      "credit": "T. D. Noe is credited on OEIS A167857. Its COMMENTS poses the existence question. Trureturing later supplies a complete affirmative answer in the pinned theorem result.",
+      "motivation": "The sequence records how the multiplicative divisor structure can agree with interpolation by one integer-coefficient polynomial. The final question asks whether this can happen with three distinct prime factors.",
+      "statement": "For a positive integer $n$, let $\\tau(n)$ be the number of its positive divisors, and list them in increasing order as $d_0<d_1<\\cdots<d_{\\tau(n)-1}$. Does there exist such an $n$ with exactly three distinct prime divisors and a polynomial $f\\in\\mathbb{Z}[X]$ such that $f(j)=d_j$ for every integer $j$ with $0\\le j<\\tau(n)$?",
+      "title": "Integer polynomial interpolation of divisors for a number with three distinct prime factors"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标保留了肯定存在命题，使用同一个数的完整递增正约数列表并覆盖全部从零开始的下标。候选解答直接引用固定的完整定理。",
+      "credit": "OEIS A167857 条目署名为 T. D. Noe。存在性问题见 COMMENTS 末句，Trureturing 随后在固定的 result 声明中给出完整肯定答案。",
+      "motivation": "这个数列用整系数多项式刻画按递增顺序排列的正约数。原文末句询问恰有三个不同素因子时是否仍有这样的数。",
+      "statement": "对正整数 $n$，设 $\\tau(n)$ 为其正约数个数，并将这些约数按递增顺序记为 $d_0<d_1<\\cdots<d_{\\tau(n)-1}$。是否存在恰有三个不同素因子的正整数 $n$ 和整系数多项式 $f\\in\\mathbb{Z}[X]$，使得对每个满足 $0\\le j<\\tau(n)$ 的整数 $j$，都有 $f(j)=d_j$？",
+      "title": "三个不同素因子情形下的正约数整系数多项式插值"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153601-8E8B-oeis-a167857-three-prime-divisor-interpolation",
+  "review_scope": {
+    "boundary_cases": "Positivity excludes zero. One has no prime divisors and fails the count. For a positive witness the list starts at index zero and the strict upper bound stops at its final entry.",
+    "correspondence": {
+      "conclusion": "There exist one such positive integer and one integer-coefficient polynomial that gives the listed divisor at every index.",
+      "correspondence": "With positive n, the set and sorted list of positive divisors agree with the OEIS convention. The natural bound describes the same interval as its bounded integer indices.",
+      "definitions": "The natural-number divisor finset supplies all positive divisors, its cardinality is the divisor count, and its sort is the increasing list. The polynomial is over the integers.",
+      "hypotheses": "The witness is positive and has exactly three distinct prime factors. Every evaluation uses this same witness and a zero-based in-range integer index.",
+      "reviewer": "site-review-IOZGrfQKkpIvOhFhLU8E-S-cI_crcLnLcqerNBrIbTE",
+      "scope": "The affirmative proposition corresponds to the final COMMENTS sentence. The preceding sufficient-condition conjecture on prime powers is a separate question.",
+      "source_statement": "OEIS A167857 COMMENTS defines sequence membership and ends by asking for a term with three distinct prime divisors. EXAMPLE fixes the order of divisor evaluations."
+    },
+    "dependencies": "The target imports Mathlib for natural divisors, prime factors, sorting, length preservation and integer polynomial evaluation. The pinned Trureturing theorem is used by the solution file.",
+    "domains": "The positive integer witness is a positive natural in Lean. Indices are natural and cast to integers for evaluation, and divisor values are also cast to integers.",
+    "nonvacuity": "The leading existential demands a positive witness with the exact factor count. Any eligible divisor list contains divisor one and must meet a nonempty family of evaluations.",
+    "preparer": "site-publication-e014a1c07b18fcdefadfb768392738f0d976a46f",
+    "reviewer": "site-review-IOZGrfQKkpIvOhFhLU8E-S-cI_crcLnLcqerNBrIbTE",
+    "source_sha256": "97bf65e42e20aaf032a3792bef26e2e0789fa6cd702052fd48fa33c512bb6a34",
+    "target_digest": "ed784dd66006a7744c1f46d3085e26402afdcfe329e1d856319caaff33a26caf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "T. D. Noe"
+    ],
+    "locator": "A167857, COMMENTS, final sentence: “Are there terms with three distinct prime divisors?” The opening comment defines membership. EXAMPLE gives the increasing list for 55 and the zero-based evaluations.",
+    "path": "README.md",
+    "prior_credit": "T. D. Noe is credited on OEIS A167857, where the final sentence of COMMENTS poses the existence question. Trureturing answers it affirmatively in D5.S3.Arith.SortedDivisorPolynomialThreePrimes.result at the cited fixed revision. The declaration supplies the same positive integer and an integer-coefficient polynomial for its entire increasing divisor list.",
+    "revision": "e014a1c07b18fcdefadfb768392738f0d976a46f",
+    "sha256": "97bf65e42e20aaf032a3792bef26e2e0789fa6cd702052fd48fa33c512bb6a34"
+  },
+  "source_digest": "97bf65e42e20aaf032a3792bef26e2e0789fa6cd702052fd48fa33c512bb6a34",
+  "sources": {
+    "README.md": {
+      "sha256": "97bf65e42e20aaf032a3792bef26e2e0789fa6cd702052fd48fa33c512bb6a34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 0 < n ∧ n.primeFactors.card = 3 ∧\n    ∃ f : Polynomial ℤ, ∀ (j : ℕ) (hj : j < n.divisors.card),\n      f.eval (j : ℤ) =\n        ((n.divisors.sort (· ≤ ·)).get\n          ⟨j, by simpa only [Finset.length_sort] using hj⟩ : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "ed784dd66006a7744c1f46d3085e26402afdcfe329e1d856319caaff33a26caf"
+  },
+  "target_id": "proposition"
+}
