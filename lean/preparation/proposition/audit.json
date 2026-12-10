@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded by the strict inequality. The distinct-prime clause also excludes one.",
+      "clause": "positive-witness",
+      "conclusion": "The question fixes the affirmative existence proposition for that positive witness.",
+      "definitions": "A natural number satisfying 0 < n represents exactly a positive integer.",
+      "dependencies": "The outer witness and inequality use the ordinary natural numbers and their order in Mathlib.",
+      "hypotheses": "Positivity is an explicit condition on the same n used for prime factors and divisors.",
+      "nonvacuity": "The existential requires a witness. It provides no automatic truth from an empty domain.",
+      "quantifiers": "Lean existentially binds a single natural number n at the start of the proposition.",
+      "scope_and_credit": "This is the witness in the final question of OEIS A167857, with the entry credited to T. D. Noe.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated prime contributes one finset element. Counts below and above three are excluded.",
+      "clause": "three-distinct-prime-divisors",
+      "conclusion": "The equality of the cardinality to three supplies the requested exact factor count.",
+      "definitions": "Nat.primeFactors is a finset of the distinct prime factors of the positive natural n.",
+      "dependencies": "The prime-factor set and its cardinality are taken from Mathlib, using the same n as the divisor finset.",
+      "hypotheses": "Exactly three distinct primes must divide the positive n. Their multiplicities are unrestricted.",
+      "nonvacuity": "The prime cardinality is a required conjunct on an actual witness and has mathematical content.",
+      "quantifiers": "The cardinality condition applies to the same existentially bound n throughout.",
+      "scope_and_credit": "This count is the final COMMENTS question of OEIS A167857. The adjacent prime-power condition is a separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list starts at index zero with divisor one and ends at index tau(n) minus one with divisor n.",
+      "clause": "complete-increasing-divisor-list",
+      "conclusion": "The indexed list has the same length as the divisor finset, and its entry at j is the required d_j.",
+      "definitions": "The count is n.divisors.card. Sorting the finset by the natural order gives each divisor once in strictly increasing order.",
+      "dependencies": "Mathlib provides Nat.divisors, Finset.sort and List.get. Finset.length_sort transfers the cardinality bound to the list.",
+      "hypotheses": "The same positive n that has three distinct prime factors supplies the finset of all positive divisors.",
+      "nonvacuity": "Every positive natural has divisor one, so its sorted list has a valid index zero.",
+      "quantifiers": "Once n is chosen, every indexed divisor comes from the one finset of its positive divisors.",
+      "scope_and_credit": "COMMENTS defines the divisor count, while EXAMPLE and the interpolation programs confirm the increasing list convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ring allows constant polynomials and arbitrary finite degree. The evaluation constraints determine which choices work.",
+      "clause": "integer-coefficient-polynomial",
+      "conclusion": "One and the same integral polynomial must provide every evaluation for the chosen n.",
+      "definitions": "Polynomial ℤ is precisely the polynomial ring over the integers in one indeterminate.",
+      "dependencies": "Mathlib provides Polynomial ℤ and evaluates its elements as integers at integer inputs.",
+      "hypotheses": "All coefficients lie in the integers. No restriction on the polynomial degree appears in the source.",
+      "nonvacuity": "The coefficient ring alone is insufficient. The chosen polynomial must meet all divisor-value equalities.",
+      "quantifiers": "One polynomial f is existentially chosen after n and before the universal index quantifier.",
+      "scope_and_credit": "OEIS A167857 COMMENTS explicitly requires integer coefficients in the definition of sequence membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and the last existing index are included. The index equal to the divisor count is outside the range.",
+      "clause": "all-zero-based-evaluations",
+      "conclusion": "At each in-range index the integer evaluation equals the corresponding entry in the increasing divisor list of the same n.",
+      "definitions": "The index j is cast to the integer input of Polynomial.eval and the selected positive divisor is cast to the integer output type.",
+      "dependencies": "Finset.length_sort makes the list index valid, and the two natural-to-integer casts put the equality in the coefficient ring.",
+      "hypotheses": "The natural index enforces the lower bound zero. The strict cardinality bound enforces the upper endpoint.",
+      "nonvacuity": "Divisor one guarantees an in-range evaluation. The exact prime-factor condition requires further distinct divisors.",
+      "quantifiers": "After choosing n and f, the equality holds for every natural j equipped with the bound j < n.divisors.card.",
+      "scope_and_credit": "COMMENTS gives the evaluation interval and EXAMPLE gives the ordered evaluations at zero through three for 55.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "621f822fd13f9515ca1e4708df0fcc1fe8fb4641f3d265447b93ffc0bc3731f0",
+  "repository": "lean4human/L4H-20261210-153601-8E8B-oeis-a167857-three-prime-divisor-interpolation",
+  "reviewer_operation": "site-review-IOZGrfQKkpIvOhFhLU8E-S-cI_crcLnLcqerNBrIbTE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "COMMENTS in the saved OEIS A167857 entry gives integer-coefficient interpolation at all zero-based indices and asks whether a term has three distinct prime divisors. EXAMPLE and the interpolation programs confirm the actual increasing list order. The frozen README and Target agree on the positive witness, exact prime-factor count, full list, coefficient ring, index interval and evaluation. The adjacent prime-power conjecture is recorded separately. The pinned theorem proves the full affirmative target.",
+  "source_digest": "97bf65e42e20aaf032a3792bef26e2e0789fa6cd702052fd48fa33c512bb6a34",
+  "target_id": "proposition"
+}
